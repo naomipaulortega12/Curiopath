@@ -25,7 +25,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Curiopath"
-        android:textSize="40sp"
+        android:textSize="60sp"
         android:textStyle="bold"
         android:fontFamily="@font/smythe_regular"
         android:textColor="#281848" />

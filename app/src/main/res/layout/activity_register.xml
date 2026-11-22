@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F8F7FF"
+    tools:context=".Register">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="28dp">
+
+        <ImageView
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/logo_curiopath"
+            android:scaleType="fitCenter"
+            android:contentDescription="Curiopath logo" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Create account"
+            android:textSize="30sp"
+            android:fontFamily="@font/manrope_bold"
+            android:textColor="#281848" />
+
+
+        <EditText
+            android:id="@+id/edtName"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:paddingHorizontal="16dp"
+            android:hint="Name"
+            android:textSize="15sp"
+            android:fontFamily="@font/manrope_semibold"
+            android:textColor="#40364F"
+            android:textColorHint="#281848"
+            android:inputType="textPersonName|textCapWords"
+            android:background="@drawable/edt_purple" />
+
+        <EditText
+            android:id="@+id/edtEmail"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="16dp"
+            android:paddingHorizontal="16dp"
+            android:hint="Email"
+            android:textSize="15sp"
+            android:fontFamily="@font/manrope_semibold"
+            android:textColor="#40364F"
+            android:textColorHint="#281848"
+            android:inputType="textEmailAddress"
+            android:background="@drawable/edt_purple" />
+
+        <EditText
+            android:id="@+id/edtPassword"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="16dp"
+            android:paddingHorizontal="16dp"
+            android:hint="Password (min. 6 characters)"
+            android:textSize="15sp"
+            android:fontFamily="@font/manrope_semibold"
+            android:textColor="#40364F"
+            android:textColorHint="#281848"
+            android:inputType="textPassword"
+            android:background="@drawable/edt_purple" />
+
+        <EditText
+            android:id="@+id/edtConfirmPassword"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="16dp"
+            android:paddingHorizontal="16dp"
+            android:hint="Confirm password"
+            android:textSize="15sp"
+            android:fontFamily="@font/manrope_semibold"
+            android:textColor="#40364F"
+            android:textColorHint="#281848"
+            android:inputType="textPassword"
+            android:background="@drawable/edt_purple" />
+
+        <Button
+            android:id="@+id/btnRegister"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:text="Register"
+            android:textSize="16sp"
+            android:textColor="#D2D9FF"
+            android:fontFamily="@font/manrope_bold"
+            android:backgroundTint="#281848" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Already have an account? "
+                android:textSize="14sp"
+                android:fontFamily="@font/manrope_semibold"
+                android:textColor="#281848" />
+
+            <TextView
+                android:id="@+id/txtGoLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Login"
+                android:textSize="14sp"
+                android:fontFamily="@font/manrope_bold"
+                android:textColor="#7655C8"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="4dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
