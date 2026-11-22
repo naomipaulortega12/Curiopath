@@ -46,7 +46,12 @@ public class Login extends AppCompatActivity {
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            int extra = (int) (28 * getResources().getDisplayMetrics().density); // 28dp a píxeles
+            v.setPadding(
+                    systemBars.left + extra,
+                    systemBars.top + extra,
+                    systemBars.right + extra,
+                    systemBars.bottom + extra);
             return insets;
         });
     }
@@ -64,11 +69,10 @@ public class Login extends AppCompatActivity {
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
                         FirebaseUser user = mAuth.getCurrentUser();
-                        Toast.makeText(Login.this, "Sign-in successful!", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(Login.this, "Login successful!", Toast.LENGTH_SHORT).show();
                         // Next: Intent to Onboarding or Home
                     } else {
-                        Toast.makeText(Login.this, "Sign-in failed: " + task.getException(), Toast.LENGTH_SHORT).show();
-                        Log.e("CURIOPATH", "Sign-in failed: " + task.getException());
+                        Toast.makeText(Login.this, "Incorrect email or password", Toast.LENGTH_SHORT).show();                        Log.e("CURIOPATH", "Sign-in failed: " + task.getException());
                     }
                 });
     }

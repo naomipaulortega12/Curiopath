@@ -8,7 +8,7 @@
     android:orientation="vertical"
     android:gravity="center"
     android:padding="28dp"
-    android:background="#F8F6FC"
+    android:background="#F8F7FF"
     tools:context=".Login"
     >
 
@@ -25,21 +25,21 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Curiopath"
-        android:textSize="34sp"
+        android:textSize="40sp"
         android:textStyle="bold"
-        android:fontFamily="@font/manrope_bold"
-        android:textColor="#6d3fd6" />
+        android:fontFamily="@font/smythe_regular"
+        android:textColor="#281848" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="1dp"
-        android:layout_marginBottom="32dp"
-        android:fontFamily="@font/nunito_regular"
+        android:layout_marginBottom="3dp"
+        android:fontFamily="@font/manrope_bold"
         android:text="Discover places your way"
-        android:textColor="#9675D0"
+        android:textColor="#281848"
         android:textSize="15sp"
-        android:textStyle="bold" />
+        />
 
 
     <EditText
@@ -50,10 +50,10 @@
         android:paddingHorizontal="16dp"
         android:hint="Email"
         android:textSize="15sp"
-        android:fontFamily="@font/nunito_regular"
+        android:fontFamily="@font/manrope_semibold"
         android:textStyle="bold"
         android:textColor="#40364F"
-        android:textColorHint="#6D3FD6"
+        android:textColorHint="#281848"
         android:inputType="textEmailAddress"
         android:background="@drawable/edt_purple" />
 
@@ -65,10 +65,10 @@
         android:paddingHorizontal="16dp"
         android:hint="Password"
         android:textSize="15sp"
-        android:fontFamily="@font/nunito_regular"
+        android:fontFamily="@font/manrope_semibold"
         android:textStyle="bold"
         android:textColor="#40364F"
-        android:textColorHint="#6D3FD6"
+        android:textColorHint="#281848"
         android:inputType="textPassword"
         android:background="@drawable/edt_purple" />
 
@@ -80,9 +80,9 @@
         android:layout_marginTop="12dp"
         android:text="Forgot your password?"
         android:textSize="14sp"
-        android:fontFamily="@font/nunito_regular"
+        android:fontFamily="@font/manrope_bold"
         android:textStyle="bold"
-        android:textColor="#6D3FD6"
+        android:textColor="#7655C8"
         android:clickable="true"
         android:focusable="true" />
 
@@ -94,23 +94,38 @@
         android:text="Login"
         android:textSize="16sp"
         android:textStyle="bold"
-        android:textColor="#FFFFFF"
+        android:textColor="#D2D9FF"
         android:fontFamily="@font/manrope_bold"
-        android:backgroundTint="#6D3FD6" />
+        android:backgroundTint="#281848" />
 
-    <TextView
-        android:id="@+id/txtGoRegister"
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
-        android:padding="8dp"
-        android:text="Don't have an account? Sign up"
-        android:textSize="14sp"
-        android:fontFamily="@font/nunito_regular"
-        android:textStyle="bold"
-        android:textColor="#6D3FD6"
-        android:clickable="true"
-        android:focusable="true" />
+        android:gravity="center"
+        android:orientation="horizontal">
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Don't have an account? "
+            android:textSize="14sp"
+            android:fontFamily="@font/manrope_semibold"
+            android:textColor="#281848" />
+
+        <TextView
+            android:id="@+id/txtGoRegister"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Register"
+            android:textSize="14sp"
+            android:fontFamily="@font/manrope_bold"
+            android:textStyle="bold"
+            android:textColor="#7655C8"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="4dp" />
+
+    </LinearLayout>
 
 </LinearLayout>
