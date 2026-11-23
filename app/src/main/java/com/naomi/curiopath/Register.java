@@ -21,6 +21,8 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.HashMap;
 import java.util.Map;
 
+import android.content.Intent;
+
 public class Register extends AppCompatActivity {
     private FirebaseAuth mAuth;
     private EditText edtName, edtEmail, edtPassword, edtConfirmPassword;
@@ -123,10 +125,10 @@ public class Register extends AppCompatActivity {
                 .set(profile)
                 .addOnSuccessListener(unused -> {
                     Log.d("CURIOPATH", "Profile saved");
-                    Toast.makeText(Register.this, "Account created!", Toast.LENGTH_SHORT).show();
-                    //For now, sign out and go back to Login
-                    mAuth.signOut();
-                    finish();
+                    //Go straight to Onboarding
+                    Intent intent = new Intent(Register.this, Onboarding.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
                 })
                 .addOnFailureListener(e -> {
                     btnRegister.setEnabled(true);

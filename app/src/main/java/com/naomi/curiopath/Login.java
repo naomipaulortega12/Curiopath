@@ -16,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class Login extends AppCompatActivity {
     private FirebaseAuth mAuth;
@@ -69,11 +70,11 @@ public class Login extends AppCompatActivity {
         mAuth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
-                        FirebaseUser user = mAuth.getCurrentUser();
-                        Toast.makeText(Login.this, "Login successful!", Toast.LENGTH_SHORT).show();
-                        // Next: Intent to Onboarding or Home
+                        Log.d("CURIOPATH", "Login OK");
+                        checkOnboarding();
                     } else {
-                        Toast.makeText(Login.this, "Incorrect email or password", Toast.LENGTH_SHORT).show();                        Log.e("CURIOPATH", "Sign-in failed: " + task.getException());
+                        Toast.makeText(Login.this, "Incorrect email or password", Toast.LENGTH_SHORT).show();
+                        Log.e("CURIOPATH", "Sign-in failed: " + task.getException());
                     }
                 });
     }
@@ -93,6 +94,27 @@ public class Login extends AppCompatActivity {
                     } else {
                         Toast.makeText(Login.this, "Failed: " + task.getException(), Toast.LENGTH_SHORT).show();
                     }
+                });
+    }
+
+    private void checkOnboarding() {
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user == null) return;
+
+        //Read onboardingCompleted from Firestore to decide the next screen
+        FirebaseFirestore.getInstance()
+                .collection("users")
+                .document(user.getUid())
+                .get()
+                .addOnSuccessListener(doc -> {
+                    Boolean done = doc.getBoolean("onboardingCompleted");
+                    Class<?> target = (done != null && done) ? Home.class : Onboarding.class;
+                    startActivity(new Intent(Login.this, target));
+                    finish();
+                })
+                .addOnFailureListener(e -> {
+                    Log.e("CURIOPATH", "Could not read profile: " + e);
+                    Toast.makeText(Login.this, "Could not load your profile", Toast.LENGTH_LONG).show();
                 });
     }
 }
