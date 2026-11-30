@@ -1,4 +1,4 @@
-package com.naomi.curiopath;
+package com.naomi.curiopath.onboarding;
 
 public class Interest {
     private final String name;

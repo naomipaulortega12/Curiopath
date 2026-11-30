@@ -1,4 +1,4 @@
-package com.naomi.curiopath;
+package com.naomi.curiopath.onboarding;
 
 import android.graphics.Color;
 import android.view.LayoutInflater;
@@ -10,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.card.MaterialCardView;
+import com.naomi.curiopath.R;
 
 import java.util.ArrayList;
 import java.util.List;

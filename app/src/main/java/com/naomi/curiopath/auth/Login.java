@@ -1,4 +1,4 @@
-package com.naomi.curiopath;
+package com.naomi.curiopath.auth;
 
 import android.os.Bundle;
 import android.util.Log;
@@ -17,6 +17,9 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.naomi.curiopath.home.Home;
+import com.naomi.curiopath.onboarding.Onboarding;
+import com.naomi.curiopath.R;
 
 public class Login extends AppCompatActivity {
     private FirebaseAuth mAuth;

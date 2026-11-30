@@ -9,7 +9,7 @@
     android:gravity="center"
     android:padding="28dp"
     android:background="#F8F7FF"
-    tools:context=".Login"
+    tools:context=".auth.Login"
     >
 
     <ImageView

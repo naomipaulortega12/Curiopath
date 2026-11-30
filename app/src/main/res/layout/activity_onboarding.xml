@@ -7,7 +7,7 @@
     android:orientation="vertical"
     android:padding="28dp"
     android:background="#D9D2FF"
-    tools:context=".Onboarding">
+    tools:context=".onboarding.Onboarding">
 
     <TextView
         android:layout_width="wrap_content"

@@ -1,4 +1,4 @@
-package com.naomi.curiopath;
+package com.naomi.curiopath.onboarding;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -18,6 +18,8 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;
+import com.naomi.curiopath.home.Home;
+import com.naomi.curiopath.R;
 
 import java.util.ArrayList;
 import java.util.HashMap;

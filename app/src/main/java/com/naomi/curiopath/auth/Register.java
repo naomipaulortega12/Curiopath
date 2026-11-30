@@ -1,4 +1,4 @@
-package com.naomi.curiopath;
+package com.naomi.curiopath.auth;
 
 import android.os.Bundle;
 import android.util.Log;
@@ -17,6 +17,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.naomi.curiopath.onboarding.Onboarding;
+import com.naomi.curiopath.R;
 
 import java.util.HashMap;
 import java.util.Map;
