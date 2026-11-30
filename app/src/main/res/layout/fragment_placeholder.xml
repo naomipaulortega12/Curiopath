@@ -2,16 +2,25 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:gravity="center"
-    android:background="#F8F7FF">
+    android:orientation="vertical">
+
+    <!-- ITS GOING TO CHANGE, THIS IS FOR THE MAIN SCREENS-->
 
     <TextView
+        android:id="@+id/txtTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Home coming soon"
         android:textSize="24sp"
         android:fontFamily="@font/manrope_bold"
         android:textColor="#281848" />
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Coming soon"
+        android:textSize="14sp"
+        android:fontFamily="@font/manrope_semibold"
+        android:textColor="#40364F" />
 </LinearLayout>

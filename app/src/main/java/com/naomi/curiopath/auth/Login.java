@@ -17,7 +17,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.naomi.curiopath.home.Home;
+import com.naomi.curiopath.MainActivity;
+import com.naomi.curiopath.home.HomeFragment;
 import com.naomi.curiopath.onboarding.Onboarding;
 import com.naomi.curiopath.R;
 
@@ -111,8 +112,7 @@ public class Login extends AppCompatActivity {
                 .get()
                 .addOnSuccessListener(doc -> {
                     Boolean done = doc.getBoolean("onboardingCompleted");
-                    Class<?> target = (done != null && done) ? Home.class : Onboarding.class;
-                    startActivity(new Intent(Login.this, target));
+                    Class<?> target = (done != null && done) ? MainActivity.class : Onboarding.class;                    startActivity(new Intent(Login.this, target));
                     finish();
                 })
                 .addOnFailureListener(e -> {

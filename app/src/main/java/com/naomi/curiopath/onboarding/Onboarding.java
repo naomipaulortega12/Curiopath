@@ -18,7 +18,8 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;
-import com.naomi.curiopath.home.Home;
+import com.naomi.curiopath.MainActivity;
+import com.naomi.curiopath.home.HomeFragment;
 import com.naomi.curiopath.R;
 
 import java.util.ArrayList;
@@ -102,8 +103,7 @@ public class Onboarding extends AppCompatActivity {
                 .set(data, SetOptions.merge())
                 .addOnSuccessListener(unused -> {
                     Log.d("CURIOPATH", "Interests saved: " + selected);
-                    Intent intent = new Intent(Onboarding.this, Home.class);
-                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    Intent intent = new Intent(Onboarding.this, MainActivity.class);                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
                 })
                 .addOnFailureListener(e -> {

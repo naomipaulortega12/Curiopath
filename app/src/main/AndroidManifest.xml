@@ -36,9 +36,6 @@
             android:name=".onboarding.Onboarding"
             android:exported="false" />
 
-        <activity
-            android:name=".home.Home"
-            android:exported="false" />
 
     </application>
 
