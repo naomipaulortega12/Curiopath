@@ -44,6 +44,15 @@ public class InterestAdapter extends RecyclerView.Adapter<InterestAdapter.ViewHo
         });
     }
 
+    public void setSelectedInterests(List<String> selectedNames) {
+        if (selectedNames == null) return;
+        for (Interest interest : interests) {
+            boolean isSelected = selectedNames.contains(interest.getName());
+            interest.setSelected(isSelected);
+        }
+        notifyDataSetChanged();
+    }
+
     //Selected cards get a purple border and a light purple background
     private void applyStyle(MaterialCardView card, boolean selected) {
         if (selected) {

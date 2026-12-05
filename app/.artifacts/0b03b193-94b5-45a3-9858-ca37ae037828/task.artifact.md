@@ -1,0 +1,4 @@
+- `[x]` Task 1: Create ChicagoGeofence.java and expand category models with Chicago cost ranges, multipliers, and default phrases
+- `[x]` Task 2: Update PlacesRepository.java, CategoryMapper.java, and Place.java to support 3-step cost estimation, ratings, and opening hours
+- `[x]` Task 3: Update fragment_home.xml, HomeFragment.java, and PlaceAdapter.java to implement the "What are you in the mood for today?" form, geofence check, interest toggle, budget (USD), available time, and filtering (min cost <= budget & visit time <= available time)
+- `[x]` Task 4: Build project and verify compilation and features

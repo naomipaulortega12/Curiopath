@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scrollDurations"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#D9D2FF"
+    android:fillViewport="true"
+    tools:context=".onboarding.Onboarding">
+
+    <LinearLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="28dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="Your activity pace"
+            android:textSize="30sp"
+            android:fontFamily="@font/manrope_bold"
+            android:textColor="#281848" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:text="Choose how long you usually spend on each interest"
+            android:textSize="15sp"
+            android:fontFamily="@font/manrope_semibold"
+            android:textColor="#40364F" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDurations"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:clipToPadding="false" />
+
+        <Button
+            android:id="@+id/btnFinish"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="16dp"
+            android:text="Finish"
+            android:textSize="16sp"
+            android:textColor="#D2D9FF"
+            android:fontFamily="@font/manrope_bold"
+            android:backgroundTint="#281848" />
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>
