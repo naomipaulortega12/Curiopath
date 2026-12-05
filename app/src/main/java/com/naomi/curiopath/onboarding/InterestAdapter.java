@@ -16,17 +16,32 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InterestAdapter extends RecyclerView.Adapter<InterestAdapter.ViewHolder> {
+
+    public enum LayoutMode {
+        GRID_VERTICAL,
+        HORIZONTAL
+    }
+
     private final List<Interest> interests;
+    private final LayoutMode layoutMode;
 
     public InterestAdapter(List<Interest> interests) {
-        this.interests = interests;
+        this(interests, LayoutMode.GRID_VERTICAL);
+    }
+
+    public InterestAdapter(List<Interest> interests, LayoutMode layoutMode) {
+        this.interests = interests != null ? interests : new ArrayList<>();
+        this.layoutMode = layoutMode != null ? layoutMode : LayoutMode.GRID_VERTICAL;
     }
 
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        int layoutRes = (layoutMode == LayoutMode.HORIZONTAL)
+                ? R.layout.item_interest_horizontal
+                : R.layout.item_interest;
         View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_interest, parent, false);
+                .inflate(layoutRes, parent, false);
         return new ViewHolder(view);
     }
 
@@ -80,11 +95,11 @@ public class InterestAdapter extends RecyclerView.Adapter<InterestAdapter.ViewHo
         return selected;
     }
 
-    static class ViewHolder extends RecyclerView.ViewHolder {
+    public static class ViewHolder extends RecyclerView.ViewHolder {
         MaterialCardView card;
         TextView txtIcon, txtName;
 
-        ViewHolder(@NonNull View itemView) {
+        public ViewHolder(@NonNull View itemView) {
             super(itemView);
             card = itemView.findViewById(R.id.cardInterest);
             txtIcon = itemView.findViewById(R.id.txtIcon);

@@ -45,7 +45,6 @@ public class DurationConfigAdapter extends RecyclerView.Adapter<DurationConfigAd
     }
 
     private final List<DurationItem> items;
-    // Keep track of all 12 categories (both selected and unselected) to populate full activityDurations map
     private final List<CategoryConstants.CategoryMeta> allCategories;
     private final List<String> userSelectedKeys;
 
@@ -54,11 +53,7 @@ public class DurationConfigAdapter extends RecyclerView.Adapter<DurationConfigAd
         this.allCategories = CategoryConstants.getAllCategories();
         this.items = new ArrayList<>();
 
-        // Build list of items for the RecyclerView: user selected ones first (or all categories)
-        // Prompt requirement: "For each selected interest, users choose how long they usually spend on it."
-        // And "Save all 12 categories in activityDurations: user-selected values for chosen interests and defaults for the rest"
         for (CategoryConstants.CategoryMeta meta : allCategories) {
-            // Check if user selected this category (matching key or display name)
             if (isCategorySelected(meta)) {
                 items.add(new DurationItem(meta.getKey(), meta.getDisplayName(), meta.getIcon(), meta.getDefaultDurationMinutes()));
             }
@@ -99,17 +94,27 @@ public class DurationConfigAdapter extends RecyclerView.Adapter<DurationConfigAd
                 spinnerLabels
         );
         spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+        // Temporarily remove listener to prevent unwanted side-effects during view recycling/binding
+        holder.spinner.setOnItemSelectedListener(null);
         holder.spinner.setAdapter(spinnerAdapter);
 
-        // Set current selection in spinner based on selectedMinutes
-        int defaultIndex = 0;
-        if (item.getSelectedMinutes() == 30) defaultIndex = 1;
-        else if (item.getSelectedMinutes() == 60) defaultIndex = 2;
-        else if (item.getSelectedMinutes() >= 120) defaultIndex = 3;
-        else defaultIndex = 0;
+        // Determine correct spinner index based on selectedMinutes
+        int targetIndex = 0;
+        int currentVal = item.getSelectedMinutes();
+        if (currentVal == 30) {
+            targetIndex = 1;
+        } else if (currentVal == 60) {
+            targetIndex = 2;
+        } else if (currentVal >= 120) {
+            targetIndex = 3;
+        } else {
+            targetIndex = 0; // Default
+        }
 
-        holder.spinner.setSelection(defaultIndex);
+        holder.spinner.setSelection(targetIndex);
 
+        // Re-attach selection listener
         holder.spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) {
@@ -141,20 +146,14 @@ public class DurationConfigAdapter extends RecyclerView.Adapter<DurationConfigAd
         return items.size();
     }
 
-    /**
-     * Returns activityDurations for all 12 categories (user choices for selected, defaults for the rest),
-     * stored as integers with stable lowercase keys.
-     */
     public Map<String, Integer> getAllActivityDurations() {
         Map<String, Integer> durations = new HashMap<>();
 
-        // Map user configured items
         Map<String, Integer> userChoices = new HashMap<>();
         for (DurationItem item : items) {
             userChoices.put(item.getKey().toLowerCase(), item.getSelectedMinutes());
         }
 
-        // Populate all 12 categories
         for (CategoryConstants.CategoryMeta meta : allCategories) {
             String key = meta.getKey().toLowerCase();
             if (userChoices.containsKey(key)) {

@@ -90,7 +90,7 @@ public class HomeFragment extends Fragment {
         rvPlaces = view.findViewById(R.id.rvPlaces);
         txtEmptyState = view.findViewById(R.id.txtEmptyState);
 
-        // Set up Interests RecyclerView (2-column grid)
+        // Set up Interests RecyclerView (2-column grid with horizontal compact cards)
         List<Interest> interests = new ArrayList<>();
         interests.add(new Interest("Cafés", "☕"));
         interests.add(new Interest("Food", "🍽️"));
@@ -105,7 +105,7 @@ public class HomeFragment extends Fragment {
         interests.add(new Interest("History", "🏰"));
         interests.add(new Interest("Activities", "🎯"));
 
-        interestAdapter = new InterestAdapter(interests);
+        interestAdapter = new InterestAdapter(interests, InterestAdapter.LayoutMode.HORIZONTAL);
         rvInterests.setLayoutManager(new GridLayoutManager(getContext(), 2));
         rvInterests.setNestedScrollingEnabled(false);
         rvInterests.setAdapter(interestAdapter);
