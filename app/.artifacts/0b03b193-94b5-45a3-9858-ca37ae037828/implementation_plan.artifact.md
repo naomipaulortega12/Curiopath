@@ -1,47 +1,24 @@
-# Implementation Plan — Home Screen Place Recommendations (Chicago MVP)
+# Implementation Plan — Profile Tab (Chicago MVP - Approved with Clarifications)
 
-## Goal Description
-Implement the Home screen place recommendation feature adhering strictly to the Chicago MVP requirements:
-- Pilot city check: Chicago area (Loop and surroundings). If outside Chicago, show *"Curiopath is not available in your area yet"*.
-- "What are you in the mood for today?" form:
-  - Interests: Preselected from onboarding. If no interest is selected, no places shown.
-  - Budget in US Dollars (USD).
-  - Available time today.
-- Google Places API (New) Nearby Search (`v1/places:searchNearby`) using Retrofit in Chicago.
-- Cost Estimation Procedure (3 steps: Google price range -> Google price level + category multiplier -> Default category range in USD), labeling estimated costs as *"Estimated"*.
-- Rich descriptions: Default category phrase + Google rating & opening hours (e.g. *"A cozy spot... · Rated 4.6 · Open until 9 PM"*).
-- Visit time: User's custom duration from `activityDurations` (or category default).
-- Filtering: Minimum estimated cost $\le$ budget AND visit time $\le$ available time.
-
-## User Review Required
-
-> [!IMPORTANT]
-> - **Chicago Pilot Geofencing**: Validates whether the user's location is within the Chicago area. If outside, displays *"Curiopath is not available in your area yet"*.
-> - **Cost Estimation**: Implements the 3-step cost estimation in USD for Chicago categories with `"Estimated"` labels when applicable.
-> - **UI Form & Recommendations**: Form at the top, followed by RecyclerView of recommended places.
+## User Review & Approved Clarifications
+1. **Home Preselection**: In Home, preselected interests must be only those in `interests` (from Onboarding) that are not in `hiddenInterests`. Do not preselect all visible interests.
+2. **Resume Reloading**: Reloading in `onResume` must not reset the form or results. Only reload `hiddenInterests` and `activityDurations`, remove from current selection any interest that is now hidden, and keep everything else (selection, budget, time, results) as it is. Apply initial preselection only the first time Home opens.
+3. **Logout & In-Memory Reset**: On logout, call `ItineraryManager.getInstance().clear()` and reset any other in-memory user data.
+4. **Name & Password Reset**: Trim name and reject empty names; reuse password reset method as Login screen (`FirebaseAuth.sendPasswordResetEmail`).
+5. **Load Failure**: If initial profile load fails, show a message and do not overwrite existing data.
+6. **Expanded Verification**:
+   - Turned-off Favorite interest is not shown or preselected in Home.
+   - Changing a duration changes the time filter in Home.
+   - Logging in with another account after logout shows no data from the previous one, and Back does not return to the app.
+   - Saving offline does not crash and reverts the change.
+   - Layout is fully visible with 3-button and gesture navigation, and `assembleDebug` builds successfully.
 
 ## Proposed Changes
 
-### [Models & Constants]
-- **`ChicagoCategories.java` [NEW]**: Expand category definitions with provisional Chicago cost ranges (min/max USD), price level multipliers, default durations, and default description phrases.
+### [Itinerary Manager]
+- **`ItineraryManager.java` [MODIFY]**: Add `clear()` method to reset active itinerary state on logout.
 
-### [API & Repository]
-- **`ChicagoGeofence.java` [NEW]**: Helper to check if latitude/longitude is within the Chicago pilot region (Loop & surroundings).
-- **`PlacesRepository.java` [MODIFY]**: Update Retrofit Nearby Search calls for Chicago, incorporating place ratings, opening hours, and price ranges/levels.
-- **`CategoryMapper.java` [MODIFY]**: Implement 3-step cost estimation procedure and description formatting.
-
-### [Home Screen UI]
-- **`fragment_home.xml` [MODIFY]**: Add the "What are you in the mood for today?" form and recommendations list.
-- **`HomeFragment.java` [MODIFY]**: Load user `interests` and `activityDurations` from Firestore, handle Chicago geofence validation, invoke Google Places API search, apply filtering, and populate `PlaceAdapter`.
-- **`item_place.xml` [MODIFY]**: Update place card layout to display name, rich description, cost (with "Estimated" label), visit time, and heart favorite toggle.
-
-## Verification Plan
-
-### Automated Tests
-- Run `gradle_build(commandLine="assembleDebug")` to verify compilation.
-
-### Manual Verification
-- Run app, complete onboarding, and open Home.
-- Test Chicago pilot geofencing (mock location in Chicago vs outside Chicago).
-- Test interest toggle, budget in USD, and available time filtering.
-- Verify cost estimates and Google ratings/opening hours formatting.
+### [Profile UI & Repository]
+- **`fragment_profile.xml` [NEW]**: Scrollable profile layout with window insets and purple MVP theme (`#281848` / `#D9D2FF`, Manrope fonts).
+- **`ProfileFragment.java` [MODIFY]**: Implements Account section, Interests Visibility switches with 6-minimum rule, Activity Durations configuration, loading states, and error handling.
+- **`HomeFragment.java` [MODIFY]**: Update category filtering by `hiddenInterests`, initial preselection logic, and safe `onResume()` reloading of hidden interests and durations without wiping active selections or results.

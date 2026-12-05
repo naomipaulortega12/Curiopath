@@ -1,5 +1,5 @@
-- `[x]` Task 1: Update Place model to store lat/lng, create DistanceCalculator.java and Shared ItineraryManager.java
-- `[x]` Task 2: Create ItineraryRepository.java for Firestore persistence (`users/{uid}/itineraries`) supporting save, load, rename, delete
-- `[x]` Task 3: Update item_place.xml and PlaceAdapter.java to add "Add to itinerary" button with duplicate prevention
-- `[x]` Task 4: Update fragment_itinerary.xml and ItineraryFragment.java with cost range calculations, visit + walking time (5 min per 400m), reorder up/down buttons, budget warning, naming prompt on save, saved itineraries management (open, rename, delete), and "Open route in Google Maps" button adhering to all URL and waypoint constraints
+- `[x]` Task 1: Add clear() method to ItineraryManager.java
+- `[x]` Task 2: Create fragment_profile.xml layout with scrollable container, window insets, and purple MVP styling
+- `[x]` Task 3: Implement ProfileFragment.java (Account, Interests visibility switches with 6-minimum rule, Activity Durations, loading states, and error handling)
+- `[x]` Task 4: Update HomeFragment.java to filter by hiddenInterests, handle initial preselection, and safely reload hiddenInterests/activityDurations in onResume
 - `[x]` Task 5: Build project and perform full verification checklist

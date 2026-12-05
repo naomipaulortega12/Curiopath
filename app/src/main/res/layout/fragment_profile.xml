@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scrollProfile"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#D9D2FF"
+    android:fillViewport="true"
+    tools:context=".profile.ProfileFragment">
+
+    <LinearLayout
+        android:id="@+id/mainProfileLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:text="Profile &amp; Settings"
+            android:textSize="26sp"
+            android:fontFamily="@font/manrope_bold"
+            android:textColor="#281848" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:text="Manage your account, visible interests and visit paces"
+            android:textSize="14sp"
+            android:fontFamily="@font/manrope_semibold"
+            android:textColor="#40364F" />
+
+        <!-- Loading ProgressBar Container -->
+        <LinearLayout
+            android:id="@+id/layoutLoading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="32dp">
+
+            <ProgressBar
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:indeterminateTint="#281848" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Loading profile..."
+                android:textSize="14sp"
+                android:fontFamily="@font/manrope_semibold"
+                android:textColor="#40364F" />
+        </LinearLayout>
+
+        <!-- Main Content (Hidden until loaded) -->
+        <LinearLayout
+            android:id="@+id/layoutContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- 1. Account Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="8dp"
+                android:text="Account"
+                android:textSize="18sp"
+                android:fontFamily="@font/manrope_bold"
+                android:textColor="#281848" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:strokeColor="#D2D9FF"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Email (Read-only)"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/manrope_semibold"
+                        android:textColor="#7A6E94" />
+
+                    <TextView
+                        android:id="@+id/txtEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="12dp"
+                        android:text="user@example.com"
+                        android:textSize="15sp"
+                        android:fontFamily="@font/manrope_bold"
+                        android:textColor="#281848" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Display Name"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/manrope_semibold"
+                        android:textColor="#7A6E94" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="16dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <EditText
+                            android:id="@+id/edtName"
+                            android:layout_width="0dp"
+                            android:layout_height="52dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_input_field"
+                            android:hint="Your Name"
+                            android:inputType="textPersonName"
+                            android:paddingHorizontal="12dp"
+                            android:textColor="#281848"
+                            android:textColorHint="#7A6E94"
+                            android:textSize="15sp"
+                            android:fontFamily="@font/manrope_semibold" />
+
+                        <Button
+                            android:id="@+id/btnSaveName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="52dp"
+                            android:text="Save"
+                            android:textSize="14sp"
+                            android:textColor="#D2D9FF"
+                            android:fontFamily="@font/manrope_bold"
+                            android:backgroundTint="#281848" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnChangePassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginBottom="8dp"
+                        android:text="Change password"
+                        android:textSize="14sp"
+                        android:textColor="#281848"
+                        android:fontFamily="@font/manrope_bold"
+                        android:backgroundTint="#E9E3FA" />
+
+                    <Button
+                        android:id="@+id/btnLogout"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="Log out"
+                        android:textSize="14sp"
+                        android:textColor="#FFFFFF"
+                        android:fontFamily="@font/manrope_bold"
+                        android:backgroundTint="#D32F2F" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 2. Interests Visibility Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="4dp"
+                android:text="Interests Visibility"
+                android:textSize="18sp"
+                android:fontFamily="@font/manrope_bold"
+                android:textColor="#281848" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="12dp"
+                android:text="Turn off interests that do not fit you (at least 6 must stay visible)"
+                android:textSize="13sp"
+                android:fontFamily="@font/manrope_semibold"
+                android:textColor="#40364F" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvInterestsVisibility"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false" />
+
+            <!-- 3. Activity Durations Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="4dp"
+                android:text="Activity Durations"
+                android:textSize="18sp"
+                android:fontFamily="@font/manrope_bold"
+                android:textColor="#281848" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="12dp"
+                android:text="Customize typical visit duration per category"
+                android:textSize="13sp"
+                android:fontFamily="@font/manrope_semibold"
+                android:textColor="#40364F" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvDurationsConfig"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false" />
+
+            <Button
+                android:id="@+id/btnSaveDurations"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginBottom="24dp"
+                android:text="Save durations"
+                android:textSize="15sp"
+                android:textColor="#D2D9FF"
+                android:fontFamily="@font/manrope_bold"
+                android:backgroundTint="#281848" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

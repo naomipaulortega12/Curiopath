@@ -80,6 +80,11 @@ public class ItineraryManager {
         notifyChanged();
     }
 
+    public void clear() {
+        currentPlaces.clear();
+        notifyChanged();
+    }
+
     private void notifyChanged() {
         if (listener != null) {
             listener.onItineraryChanged();
