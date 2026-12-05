@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scrollItinerary"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#D9D2FF"
+    android:fillViewport="true"
+    tools:context=".itinerary.ItineraryFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:text="Your Itinerary"
+            android:textSize="26sp"
+            android:fontFamily="@font/manrope_bold"
+            android:textColor="#281848" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:text="Plan your day with cost and walking time estimates"
+            android:textSize="14sp"
+            android:fontFamily="@font/manrope_semibold"
+            android:textColor="#40364F" />
+
+        <!-- Summary Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:strokeColor="#D2D9FF"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/txtTotalCost"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Estimated total: $0"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/manrope_bold"
+                    android:textColor="#281848" />
+
+                <TextView
+                    android:id="@+id/txtTotalTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Estimated total time: ~0 min"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/manrope_semibold"
+                    android:textColor="#40364F" />
+
+                <TextView
+                    android:id="@+id/txtTimeHelper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Includes visits and estimated walking time between places. Open the route in Google Maps to see real times."
+                    android:textSize="12sp"
+                    android:fontFamily="@font/manrope_semibold"
+                    android:textColor="#5A4E70"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/txtBudgetWarning"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="⚠️ Warning: Maximum cost exceeds your budget!"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/manrope_bold"
+                    android:textColor="#D32F2F"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <Button
+            android:id="@+id/btnSaveItinerary"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="12dp"
+            android:text="Save Itinerary"
+            android:textSize="15sp"
+            android:textColor="#D2D9FF"
+            android:fontFamily="@font/manrope_bold"
+            android:backgroundTint="#281848" />
+
+        <Button
+            android:id="@+id/btnOpenRoute"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="16dp"
+            android:text="Open route in Google Maps"
+            android:textSize="15sp"
+            android:textColor="#D2D9FF"
+            android:fontFamily="@font/manrope_bold"
+            android:backgroundTint="#281848" />
+
+        <TextView
+            android:id="@+id/txtCurrentTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginBottom="8dp"
+            android:text="Current Plan Places"
+            android:textSize="18sp"
+            android:fontFamily="@font/manrope_bold"
+            android:textColor="#281848" />
+
+        <TextView
+            android:id="@+id/txtEmptyCurrent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            android:text="Your itinerary is empty. Add places from Home or Favorites!"
+            android:textSize="14sp"
+            android:fontFamily="@font/manrope_semibold"
+            android:textColor="#40364F"
+            android:gravity="center"
+            android:padding="16dp"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvCurrentPlaces"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:layout_marginBottom="24dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginBottom="8dp"
+            android:text="Saved Itineraries"
+            android:textSize="18sp"
+            android:fontFamily="@font/manrope_bold"
+            android:textColor="#281848" />
+
+        <TextView
+            android:id="@+id/txtEmptySaved"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            android:text="No saved itineraries yet."
+            android:textSize="14sp"
+            android:fontFamily="@font/manrope_semibold"
+            android:textColor="#40364F"
+            android:gravity="center"
+            android:padding="16dp"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSavedItineraries"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false" />
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

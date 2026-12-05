@@ -1,5 +1,5 @@
-- `[x]` Task 1: Update Place model for Firestore-friendly usage and create FavoritesRepository.java
-- `[x]` Task 2: Update HomeFragment.java to load favorite IDs into a Set<String> and pass to PlaceAdapter
-- `[x]` Task 3: Update PlaceAdapter.java to handle optimistic heart toggling, debouncing, and Firestore persistence
-- `[x]` Task 4: Implement fragment_favorites.xml and FavoritesFragment.java with onResume reloading and empty state handling
-- `[x]` Task 5: Build project and verify compilation and verification plan
+- `[x]` Task 1: Update Place model to store lat/lng, create DistanceCalculator.java and Shared ItineraryManager.java
+- `[x]` Task 2: Create ItineraryRepository.java for Firestore persistence (`users/{uid}/itineraries`) supporting save, load, rename, delete
+- `[x]` Task 3: Update item_place.xml and PlaceAdapter.java to add "Add to itinerary" button with duplicate prevention
+- `[x]` Task 4: Update fragment_itinerary.xml and ItineraryFragment.java with cost range calculations, visit + walking time (5 min per 400m), reorder up/down buttons, budget warning, naming prompt on save, saved itineraries management (open, rename, delete), and "Open route in Google Maps" button adhering to all URL and waypoint constraints
+- `[x]` Task 5: Build project and perform full verification checklist

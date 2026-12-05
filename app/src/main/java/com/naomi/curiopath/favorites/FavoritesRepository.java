@@ -103,6 +103,8 @@ public class FavoritesRepository {
         favData.put("maxCost", place.getMaxCost());
         favData.put("estimated", place.isEstimated());
         favData.put("visitMinutes", place.getEstimatedDurationMinutes());
+        favData.put("lat", place.getLatitude());
+        favData.put("lng", place.getLongitude());
         favData.put("savedAt", System.currentTimeMillis());
 
         FirebaseFirestore.getInstance()
@@ -154,6 +156,8 @@ public class FavoritesRepository {
             Double maxCost = doc.getDouble("maxCost");
             Boolean estimated = doc.getBoolean("estimated");
             Long visitMinutes = doc.getLong("visitMinutes");
+            Double lat = doc.getDouble("lat");
+            Double lng = doc.getDouble("lng");
 
             if (name == null) name = "Saved Place";
             if (categoryKey == null) categoryKey = "Activities";
@@ -161,9 +165,11 @@ public class FavoritesRepository {
             double max = maxCost != null ? maxCost : min;
             boolean isEst = estimated != null ? estimated : true;
             int duration = visitMinutes != null ? visitMinutes.intValue() : 60;
+            double latitude = lat != null ? lat : 41.8781;
+            double longitude = lng != null ? lng : -87.6298;
 
             String description = "Saved favorite place";
-            return new Place(placeId, name, description, categoryKey, min, max, isEst, "USD", duration, 41.8781, -87.6298);
+            return new Place(placeId, name, description, categoryKey, min, max, isEst, "USD", duration, latitude, longitude);
         } catch (Exception e) {
             Log.e(TAG, "Error mapping favorite document: " + e);
             return null;

@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.naomi.curiopath.R;
 import com.naomi.curiopath.favorites.FavoritesRepository;
+import com.naomi.curiopath.itinerary.ItineraryManager;
 import com.naomi.curiopath.model.Interest;
 import com.naomi.curiopath.model.InterestCatalog;
 
@@ -119,12 +120,10 @@ public class PlaceAdapter extends RecyclerView.Adapter<PlaceAdapter.ViewHolder> 
                 FavoritesRepository.addFavorite(place, new FavoritesRepository.ActionCallback() {
                     @Override
                     public void onSuccess() {
-                        // success
                     }
 
                     @Override
                     public void onError(String error) {
-                        // Revert on failure
                         favoritedPlaceIds.remove(place.getId());
                         holder.btnHeart.setImageResource(R.drawable.ic_heart_outline);
                         Toast.makeText(v.getContext(), "Could not save favorite", Toast.LENGTH_SHORT).show();
@@ -134,17 +133,25 @@ public class PlaceAdapter extends RecyclerView.Adapter<PlaceAdapter.ViewHolder> 
                 FavoritesRepository.removeFavorite(place.getId(), new FavoritesRepository.ActionCallback() {
                     @Override
                     public void onSuccess() {
-                        // success
                     }
 
                     @Override
                     public void onError(String error) {
-                        // Revert on failure
                         favoritedPlaceIds.add(place.getId());
                         holder.btnHeart.setImageResource(R.drawable.ic_heart_filled);
                         Toast.makeText(v.getContext(), "Could not remove favorite", Toast.LENGTH_SHORT).show();
                     }
                 });
+            }
+        });
+
+        // Add to itinerary button
+        holder.btnAddItinerary.setOnClickListener(v -> {
+            boolean added = ItineraryManager.getInstance().addPlace(place);
+            if (added) {
+                Toast.makeText(v.getContext(), "Added to itinerary", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(v.getContext(), "Place already in itinerary", Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -168,7 +175,7 @@ public class PlaceAdapter extends RecyclerView.Adapter<PlaceAdapter.ViewHolder> 
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView txtCategory, txtName, txtDescription, txtCost, txtDuration;
-        ImageView btnHeart;
+        ImageView btnHeart, btnAddItinerary;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -178,6 +185,7 @@ public class PlaceAdapter extends RecyclerView.Adapter<PlaceAdapter.ViewHolder> 
             txtCost = itemView.findViewById(R.id.txtCost);
             txtDuration = itemView.findViewById(R.id.txtDuration);
             btnHeart = itemView.findViewById(R.id.btnHeart);
+            btnAddItinerary = itemView.findViewById(R.id.btnAddItinerary);
         }
     }
 }

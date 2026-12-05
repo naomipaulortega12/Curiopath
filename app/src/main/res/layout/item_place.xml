@@ -46,6 +46,18 @@
                 android:contentDescription="Favorite"
                 android:padding="2dp"
                 android:src="@drawable/ic_heart_outline" />
+
+            <ImageView
+                android:id="@+id/btnAddItinerary"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_toStartOf="@id/btnHeart"
+                android:layout_marginEnd="8dp"
+                android:layout_centerVertical="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Add to itinerary"
+                android:padding="2dp"
+                android:src="@drawable/ic_add_itinerary" />
         </RelativeLayout>
 
         <TextView

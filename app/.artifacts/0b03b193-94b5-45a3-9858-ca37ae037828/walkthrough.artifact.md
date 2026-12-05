@@ -1,23 +1,15 @@
-# Walkthrough — Favorites Section (Chicago MVP - Approved Implementation)
+# Walkthrough — Open Route in Google Maps (Itinerary Tab)
 
 ## Changes Completed
 
-### [Favorites Repository]
-- **`FavoritesRepository.java`**: Implemented repository methods to manage user favorites under `users/{uid}/favorites/{placeId}` in Firestore:
-  - `loadFavoriteIds`: Fetches all favorite place IDs into a `Set<String>`.
-  - `loadFavoritePlaces`: Fetches and maps saved favorite place documents.
-  - `add`: Stores minimal fields (`placeId`, `name`, `categoryKey`, `minCost`, `maxCost`, `estimated`, `visitMinutes`, `savedAt`).
-  - `remove`: Deletes the favorite document.
-
-### [Optimistic UI Updates & Batch State]
-- **`HomeFragment.java`**: Loads favorite IDs into a `Set<String>` once on startup and passes them to `PlaceAdapter` so recommended places correctly show filled or outline hearts.
-- **`PlaceAdapter.java`**:
-  - Handles heart icon click listener with rapid double-tap debouncing (400ms threshold).
-  - Performs optimistic UI updates (toggling heart immediately) and reverts with a Toast message if the Firestore write fails.
-
-### [Favorites Tab UI]
-- **`fragment_favorites.xml`**: Layout containing a RecyclerView for saved places and an empty state view.
-- **`FavoritesFragment.java`**: Automatically reloads favorite IDs and places in `onResume()` and handles empty states correctly when removing the last favorite item.
+### [Google Maps Route Integration]
+- **`fragment_itinerary.xml`**: Added the **"Open route in Google Maps"** button (`btnOpenRoute`), styled consistently in purple (`#281848`) with bold Manrope typography.
+- **`ItineraryFragment.java`**:
+  - Validates that the itinerary contains at least 2 places. If < 2 places, shows Toast: `"Add at least 2 places to see a route"`.
+  - Constructs the Google Maps walking directions URL (`https://www.google.com/maps/dir/?api=1&origin=LAT,LNG&destination=LAT,LNG&waypoints=LAT,LNG%7CLAT,LNG&travelmode=walking`).
+  - Automatically caps intermediate waypoints at 9 stops (notifying the user if truncated) to comply with Google Maps platform limits, ensuring URL length stays well under 2,048 characters.
+  - Fires `Intent.ACTION_VIEW` inside a `try/catch` for `ActivityNotFoundException` with fallback Toast: `"Could not open Google Maps"`.
+  - Reflects the live ordered state of the current itinerary (including up/down reordering).
 
 ## Verification Results
 
