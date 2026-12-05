@@ -5,11 +5,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.naomi.curiopath.R;
+import com.naomi.curiopath.favorites.FavoritesRepository;
 import com.naomi.curiopath.model.Interest;
 import com.naomi.curiopath.model.InterestCatalog;
 
@@ -23,6 +25,7 @@ public class PlaceAdapter extends RecyclerView.Adapter<PlaceAdapter.ViewHolder> 
 
     private final List<Place> places;
     private final Set<String> favoritedPlaceIds = new HashSet<>();
+    private long lastClickTime = 0;
 
     public PlaceAdapter(List<Place> places) {
         this.places = places != null ? new ArrayList<>(places) : new ArrayList<>();
@@ -32,6 +35,14 @@ public class PlaceAdapter extends RecyclerView.Adapter<PlaceAdapter.ViewHolder> 
         this.places.clear();
         if (newPlaces != null) {
             this.places.addAll(newPlaces);
+        }
+        notifyDataSetChanged();
+    }
+
+    public void setFavoriteIds(Set<String> favoriteIds) {
+        favoritedPlaceIds.clear();
+        if (favoriteIds != null) {
+            favoritedPlaceIds.addAll(favoriteIds);
         }
         notifyDataSetChanged();
     }
@@ -84,13 +95,56 @@ public class PlaceAdapter extends RecyclerView.Adapter<PlaceAdapter.ViewHolder> 
         holder.btnHeart.setImageResource(isFav ? R.drawable.ic_heart_filled : R.drawable.ic_heart_outline);
 
         holder.btnHeart.setOnClickListener(v -> {
+            // Debounce rapid double taps (400ms threshold)
+            long currentClickTime = System.currentTimeMillis();
+            if (currentClickTime - lastClickTime < 400) {
+                return;
+            }
+            lastClickTime = currentClickTime;
+
             boolean currentlyFav = favoritedPlaceIds.contains(place.getId());
-            if (currentlyFav) {
-                favoritedPlaceIds.remove(place.getId());
-                holder.btnHeart.setImageResource(R.drawable.ic_heart_outline);
-            } else {
+            boolean targetFav = !currentlyFav;
+
+            // Optimistic update
+            if (targetFav) {
                 favoritedPlaceIds.add(place.getId());
                 holder.btnHeart.setImageResource(R.drawable.ic_heart_filled);
+            } else {
+                favoritedPlaceIds.remove(place.getId());
+                holder.btnHeart.setImageResource(R.drawable.ic_heart_outline);
+            }
+
+            // Persist to Firestore
+            if (targetFav) {
+                FavoritesRepository.addFavorite(place, new FavoritesRepository.ActionCallback() {
+                    @Override
+                    public void onSuccess() {
+                        // success
+                    }
+
+                    @Override
+                    public void onError(String error) {
+                        // Revert on failure
+                        favoritedPlaceIds.remove(place.getId());
+                        holder.btnHeart.setImageResource(R.drawable.ic_heart_outline);
+                        Toast.makeText(v.getContext(), "Could not save favorite", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            } else {
+                FavoritesRepository.removeFavorite(place.getId(), new FavoritesRepository.ActionCallback() {
+                    @Override
+                    public void onSuccess() {
+                        // success
+                    }
+
+                    @Override
+                    public void onError(String error) {
+                        // Revert on failure
+                        favoritedPlaceIds.add(place.getId());
+                        holder.btnHeart.setImageResource(R.drawable.ic_heart_filled);
+                        Toast.makeText(v.getContext(), "Could not remove favorite", Toast.LENGTH_SHORT).show();
+                    }
+                });
             }
         });
     }

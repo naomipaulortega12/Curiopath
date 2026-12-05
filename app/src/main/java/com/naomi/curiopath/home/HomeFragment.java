@@ -31,12 +31,14 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.naomi.curiopath.BuildConfig;
 import com.naomi.curiopath.R;
 import com.naomi.curiopath.api.PlacesRepository;
+import com.naomi.curiopath.favorites.FavoritesRepository;
 import com.naomi.curiopath.model.InterestCatalog;
 import com.naomi.curiopath.onboarding.Interest;
 import com.naomi.curiopath.onboarding.InterestAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 public class HomeFragment extends Fragment {
 
@@ -117,13 +119,30 @@ public class HomeFragment extends Fragment {
         rvPlaces.setNestedScrollingEnabled(false);
         rvPlaces.setAdapter(placeAdapter);
 
-        // Load preselected user interests from Firestore and then fetch places
-        loadUserInterestsFromFirestore();
+        // Load favorite IDs once into a Set<String> and load user interests from Firestore
+        loadFavoritesAndInterests();
 
         // Listener for Find Places button
         btnFindPlaces.setOnClickListener(v -> getUserLocationAndFetchPlaces());
 
         return view;
+    }
+
+    private void loadFavoritesAndInterests() {
+        FavoritesRepository.loadFavoriteIds(new FavoritesRepository.FavoritesCallback() {
+            @Override
+            public void onFavoritesLoaded(Set<String> favoriteIds) {
+                if (favoriteIds != null) {
+                    placeAdapter.setFavoriteIds(favoriteIds);
+                }
+                loadUserInterestsFromFirestore();
+            }
+
+            @Override
+            public void onError(String error) {
+                loadUserInterestsFromFirestore();
+            }
+        });
     }
 
     private void loadUserInterestsFromFirestore() {

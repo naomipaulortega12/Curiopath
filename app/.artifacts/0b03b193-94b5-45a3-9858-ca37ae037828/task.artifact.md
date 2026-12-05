@@ -1,4 +1,5 @@
-- `[x]` Task 1: Create ChicagoGeofence.java and expand category models with Chicago cost ranges, multipliers, and default phrases
-- `[x]` Task 2: Update PlacesRepository.java, CategoryMapper.java, and Place.java to support 3-step cost estimation, ratings, and opening hours
-- `[x]` Task 3: Update fragment_home.xml, HomeFragment.java, and PlaceAdapter.java to implement the "What are you in the mood for today?" form, geofence check, interest toggle, budget (USD), available time, and filtering (min cost <= budget & visit time <= available time)
-- `[x]` Task 4: Build project and verify compilation and features
+- `[x]` Task 1: Update Place model for Firestore-friendly usage and create FavoritesRepository.java
+- `[x]` Task 2: Update HomeFragment.java to load favorite IDs into a Set<String> and pass to PlaceAdapter
+- `[x]` Task 3: Update PlaceAdapter.java to handle optimistic heart toggling, debouncing, and Firestore persistence
+- `[x]` Task 4: Implement fragment_favorites.xml and FavoritesFragment.java with onResume reloading and empty state handling
+- `[x]` Task 5: Build project and verify compilation and verification plan
