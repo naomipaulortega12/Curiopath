@@ -75,7 +75,7 @@ The repository does **not** include the API key or the Firebase configuration fi
 
 1. Create a project in the [Firebase Console](https://console.firebase.google.com/).
 2. Add an Android app with the package name `com.naomi.curiopath`.
-3. Download `google-services.json` and place it in the `app/` folder. [If the file is provided with the submission, copy it to `app/`.]
+3. Download `google-services.json` and place it in the `app/` folder.
 4. Enable **Authentication > Sign-in method > Email/Password**.
 5. Create a **Cloud Firestore** database and publish these security rules:
 
@@ -129,4 +129,4 @@ To test the out-of-area message, set the emulator location outside Chicago (for 
 - **Gemini in Android Studio:** code generation from reviewed implementation plans.
 - **Canva:** logo and Login screen design.
 
-The app idea, design, screens and architecture were defined by the developers, who reviewed and tested every implementation step.
+The app idea, design, screens and architecture were defined by the developer who reviewed and tested every implementation step.
