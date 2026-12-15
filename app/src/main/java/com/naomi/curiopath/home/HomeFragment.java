@@ -10,7 +10,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -47,6 +49,7 @@ public class HomeFragment extends Fragment {
     private static final String TAG = "CURIOPATH_HOME";
     private static final double CHICAGO_LAT = 41.8781;
     private static final double CHICAGO_LNG = -87.6298;
+    private static final int MAX_SELECTED_INTERESTS_CAP = 4;
 
     private FusedLocationProviderClient fusedLocationClient;
     private InterestAdapter interestAdapter;
@@ -56,12 +59,17 @@ public class HomeFragment extends Fragment {
     private EditText edtBudget;
     private EditText edtTimeHours;
     private EditText edtTimeMinutes;
+    private Button btnFindPlaces, btnRetryPlaces;
     private RecyclerView rvPlaces;
     private TextView txtEmptyState;
+    private LinearLayout layoutEmptyState;
 
     private List<String> onboardingInterests = new ArrayList<>();
     private List<String> hiddenInterests = new ArrayList<>();
     private boolean initialLoadDone = false;
+
+    private int searchGeneration = 0;
+    private boolean isSearching = false;
 
     private final ActivityResultLauncher<String[]> locationPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), result -> {
@@ -94,9 +102,11 @@ public class HomeFragment extends Fragment {
         edtBudget = view.findViewById(R.id.edtBudget);
         edtTimeHours = view.findViewById(R.id.edtTimeHours);
         edtTimeMinutes = view.findViewById(R.id.edtTimeMinutes);
-        Button btnFindPlaces = view.findViewById(R.id.btnFindPlaces);
+        btnFindPlaces = view.findViewById(R.id.btnFindPlaces);
+        btnRetryPlaces = view.findViewById(R.id.btnRetryPlaces);
         rvPlaces = view.findViewById(R.id.rvPlaces);
         txtEmptyState = view.findViewById(R.id.txtEmptyState);
+        layoutEmptyState = view.findViewById(R.id.layoutEmptyState);
 
         // Initial setup with empty interest adapter
         interestAdapter = new InterestAdapter(new ArrayList<>(), InterestAdapter.LayoutMode.HORIZONTAL);
@@ -114,8 +124,9 @@ public class HomeFragment extends Fragment {
         // Load favorite IDs and user profile data from Firestore
         loadFavoritesAndProfile();
 
-        // Listener for Find Places button
+        // Listeners
         btnFindPlaces.setOnClickListener(v -> getUserLocationAndFetchPlaces());
+        btnRetryPlaces.setOnClickListener(v -> getUserLocationAndFetchPlaces());
 
         return view;
     }
@@ -124,16 +135,40 @@ public class HomeFragment extends Fragment {
     public void onResume() {
         super.onResume();
         if (initialLoadDone) {
-            // Safely reload hiddenInterests and activityDurations without wiping user selections, budget, time, or results
             reloadHiddenInterestsAndDurationsOnResume();
+            reloadFavoriteIdsOnly();
         }
+    }
+
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden && initialLoadDone) {
+            reloadHiddenInterestsAndDurationsOnResume();
+            reloadFavoriteIdsOnly();
+        }
+    }
+
+    private void reloadFavoriteIdsOnly() {
+        FavoritesRepository.loadFavoriteIds(new FavoritesRepository.FavoritesCallback() {
+            @Override
+            public void onFavoritesLoaded(Set<String> favoriteIds) {
+                if (isAdded() && placeAdapter != null && favoriteIds != null) {
+                    placeAdapter.setFavoriteIds(favoriteIds);
+                }
+            }
+
+            @Override
+            public void onError(String error) {
+            }
+        });
     }
 
     private void loadFavoritesAndProfile() {
         FavoritesRepository.loadFavoriteIds(new FavoritesRepository.FavoritesCallback() {
             @Override
             public void onFavoritesLoaded(Set<String> favoriteIds) {
-                if (favoriteIds != null) {
+                if (isAdded() && placeAdapter != null && favoriteIds != null) {
                     placeAdapter.setFavoriteIds(favoriteIds);
                 }
                 loadUserProfileFromFirestore();
@@ -154,6 +189,7 @@ public class HomeFragment extends Fragment {
                     .document(user.getUid())
                     .get()
                     .addOnSuccessListener(doc -> {
+                        if (!isAdded()) return;
                         if (doc.exists()) {
                             if (doc.contains("interests")) {
                                 List<String> list = (List<String>) doc.get("interests");
@@ -168,7 +204,6 @@ public class HomeFragment extends Fragment {
                         updateVisibleInterestsAdapter();
 
                         if (!initialLoadDone) {
-                            // Apply initial preselection: only onboarding interests that are NOT hidden
                             applyInitialPreselection();
                             initialLoadDone = true;
                         }
@@ -176,7 +211,8 @@ public class HomeFragment extends Fragment {
                         getUserLocationAndFetchPlaces();
                     })
                     .addOnFailureListener(e -> {
-                        Log.e(TAG, "Error loading user profile: " + e);
+                        Log.e(TAG, "Error loading user profile: " + e.getMessage());
+                        if (!isAdded()) return;
                         updateVisibleInterestsAdapter();
                         if (!initialLoadDone) {
                             initialLoadDone = true;
@@ -199,6 +235,7 @@ public class HomeFragment extends Fragment {
                 .document(user.getUid())
                 .get()
                 .addOnSuccessListener(doc -> {
+                    if (!isAdded()) return;
                     if (doc.exists()) {
                         List<String> newHidden = new ArrayList<>();
                         if (doc.contains("hiddenInterests")) {
@@ -207,10 +244,8 @@ public class HomeFragment extends Fragment {
                         }
                         hiddenInterests = newHidden;
 
-                        // Update adapter with new visible categories
                         updateVisibleInterestsAdapter();
 
-                        // Remove from current selection any interest that is now hidden
                         List<String> currentSelected = interestAdapter.getSelectedNames();
                         List<String> updatedSelected = new ArrayList<>();
                         Set<String> hiddenSet = new HashSet<>();
@@ -222,6 +257,7 @@ public class HomeFragment extends Fragment {
                             }
                         }
                         interestAdapter.setSelectedInterests(updatedSelected);
+                        validateInterestCap();
                     }
                 });
     }
@@ -240,7 +276,6 @@ public class HomeFragment extends Fragment {
             }
         }
 
-        // Preserve current selections if possible
         List<String> previousSelections = interestAdapter != null ? interestAdapter.getSelectedNames() : new ArrayList<>();
         interestAdapter = new InterestAdapter(visibleInterests, InterestAdapter.LayoutMode.HORIZONTAL);
         RecyclerView rvInterests = getView() != null ? getView().findViewById(R.id.rvInterests) : null;
@@ -248,6 +283,7 @@ public class HomeFragment extends Fragment {
             rvInterests.setAdapter(interestAdapter);
         }
         interestAdapter.setSelectedInterests(previousSelections);
+        validateInterestCap();
     }
 
     private void applyInitialPreselection() {
@@ -262,7 +298,23 @@ public class HomeFragment extends Fragment {
                 preselected.add(fav);
             }
         }
+
+        // Preselect at most 4 of the user's Onboarding interests (keeping chosen order)
+        if (preselected.size() > MAX_SELECTED_INTERESTS_CAP) {
+            preselected = preselected.subList(0, MAX_SELECTED_INTERESTS_CAP);
+        }
         interestAdapter.setSelectedInterests(preselected);
+        validateInterestCap();
+    }
+
+    private void validateInterestCap() {
+        if (interestAdapter == null || btnFindPlaces == null) return;
+        List<String> selected = interestAdapter.getSelectedNames();
+        if (selected.size() > MAX_SELECTED_INTERESTS_CAP) {
+            btnFindPlaces.setEnabled(false);
+        } else if (!isSearching) {
+            btnFindPlaces.setEnabled(true);
+        }
     }
 
     @SuppressLint("MissingPermission")
@@ -303,26 +355,38 @@ public class HomeFragment extends Fragment {
                 .addOnFailureListener(e -> fetchPlacesForLocation(CHICAGO_LAT, CHICAGO_LNG));
     }
 
-    private void showErrorState(String message) {
+    private void showErrorState(String message, boolean showRetry) {
         allPlaces = new ArrayList<>();
         placeAdapter.updatePlaces(allPlaces);
         txtEmptyState.setText(message);
-        txtEmptyState.setVisibility(View.VISIBLE);
-        rvPlaces.setVisibility(View.GONE);
+        if (layoutEmptyState != null) layoutEmptyState.setVisibility(View.VISIBLE);
+        if (btnRetryPlaces != null) btnRetryPlaces.setVisibility(showRetry ? View.VISIBLE : View.GONE);
+        if (rvPlaces != null) rvPlaces.setVisibility(View.GONE);
     }
 
     private void fetchPlacesForLocation(double lat, double lng) {
         if (!ChicagoGeofence.isWithinChicago(lat, lng)) {
-            showErrorState("Curiopath is not available in your area yet");
+            showErrorState("Curiopath is not available in your area yet", false);
             return;
         }
 
         List<String> selectedNames = interestAdapter.getSelectedNames();
+        if (selectedNames.size() > MAX_SELECTED_INTERESTS_CAP) {
+            Toast.makeText(getContext(), "Please select up to 4 interests per search", Toast.LENGTH_SHORT).show();
+            if (btnFindPlaces != null) btnFindPlaces.setEnabled(false);
+            return;
+        }
+
         if (selectedNames.isEmpty()) {
             allPlaces = new ArrayList<>();
             filterPlaces();
             return;
         }
+
+        // Lock button during search
+        isSearching = true;
+        if (btnFindPlaces != null) btnFindPlaces.setEnabled(false);
+        final int currentSearchGen = ++searchGeneration;
 
         List<com.naomi.curiopath.model.Interest> selectedInterests = new ArrayList<>();
         for (String name : selectedNames) {
@@ -337,6 +401,12 @@ public class HomeFragment extends Fragment {
         PlacesRepository.fetchNearbyPlaces(getContext(), lat, lng, selectedInterests, new PlacesRepository.PlacesCallback() {
             @Override
             public void onSuccess(List<Place> places) {
+                isSearching = false;
+                if (currentSearchGen != searchGeneration || !isAdded() || getView() == null || getContext() == null) {
+                    return;
+                }
+                if (btnFindPlaces != null) btnFindPlaces.setEnabled(interestAdapter.getSelectedNames().size() <= MAX_SELECTED_INTERESTS_CAP);
+
                 if (places != null) {
                     allPlaces = places;
                 } else {
@@ -347,20 +417,26 @@ public class HomeFragment extends Fragment {
 
             @Override
             public void onError(String errorMessage) {
+                isSearching = false;
+                if (currentSearchGen != searchGeneration || !isAdded() || getView() == null || getContext() == null) {
+                    return;
+                }
+                if (btnFindPlaces != null) btnFindPlaces.setEnabled(interestAdapter.getSelectedNames().size() <= MAX_SELECTED_INTERESTS_CAP);
+
                 Log.e(TAG, "Error fetching places: " + errorMessage);
-                showErrorState(errorMessage);
+                boolean isNetworkErr = errorMessage != null && errorMessage.contains("connection");
+                showErrorState(errorMessage, isNetworkErr);
             }
         });
     }
 
     private void filterPlaces() {
+        if (!isAdded() || getView() == null) return;
         List<String> selectedNames = interestAdapter.getSelectedNames();
 
         if (selectedNames.isEmpty()) {
             placeAdapter.updatePlaces(new ArrayList<>());
-            txtEmptyState.setText("No interests selected. Please select at least one interest.");
-            txtEmptyState.setVisibility(View.VISIBLE);
-            rvPlaces.setVisibility(View.GONE);
+            showErrorState("No interests selected. Please select at least one interest.", false);
             return;
         }
 
@@ -420,12 +496,10 @@ public class HomeFragment extends Fragment {
 
         placeAdapter.updatePlaces(filteredPlaces);
         if (filteredPlaces.isEmpty()) {
-            txtEmptyState.setText("No places match. Try selecting more interests, a higher budget or more time.");
-            txtEmptyState.setVisibility(View.VISIBLE);
-            rvPlaces.setVisibility(View.GONE);
+            showErrorState("No places match. Try selecting more interests, a higher budget or more time.", false);
         } else {
-            txtEmptyState.setVisibility(View.GONE);
-            rvPlaces.setVisibility(View.VISIBLE);
+            if (layoutEmptyState != null) layoutEmptyState.setVisibility(View.GONE);
+            if (rvPlaces != null) rvPlaces.setVisibility(View.VISIBLE);
         }
     }
 }

@@ -52,16 +52,25 @@ public class FavoritesFragment extends Fragment {
         loadFavorites();
     }
 
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden) {
+            loadFavorites();
+        }
+    }
+
     private void loadFavorites() {
         FavoritesRepository.loadFavoriteIds(new FavoritesRepository.FavoritesCallback() {
             @Override
             public void onFavoritesLoaded(Set<String> favoriteIds) {
-                if (favoriteIds != null) {
+                if (isAdded() && placeAdapter != null && favoriteIds != null) {
                     placeAdapter.setFavoriteIds(favoriteIds);
                 }
                 FavoritesRepository.loadFavoritePlaces(new FavoritesRepository.PlaceListCallback() {
                     @Override
                     public void onPlacesLoaded(List<Place> places) {
+                        if (!isAdded() || placeAdapter == null || rvFavorites == null || txtEmptyState == null) return;
                         List<Place> safePlaces = places != null ? places : new ArrayList<>();
                         placeAdapter.updatePlaces(safePlaces);
                         if (safePlaces.isEmpty()) {
@@ -76,6 +85,7 @@ public class FavoritesFragment extends Fragment {
                     @Override
                     public void onError(String error) {
                         Log.e(TAG, "Error loading favorite places: " + error);
+                        if (!isAdded() || placeAdapter == null || rvFavorites == null || txtEmptyState == null) return;
                         placeAdapter.updatePlaces(new ArrayList<>());
                         txtEmptyState.setVisibility(View.VISIBLE);
                         rvFavorites.setVisibility(View.GONE);

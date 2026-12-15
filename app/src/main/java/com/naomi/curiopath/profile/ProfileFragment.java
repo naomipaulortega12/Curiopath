@@ -77,6 +77,20 @@ public class ProfileFragment extends Fragment {
         return view;
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        loadProfileData();
+    }
+
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden) {
+            loadProfileData();
+        }
+    }
+
     private void loadProfileData() {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null) {
@@ -91,6 +105,7 @@ public class ProfileFragment extends Fragment {
                 .document(user.getUid())
                 .get()
                 .addOnSuccessListener(doc -> {
+                    if (!isAdded() || getView() == null) return;
                     if (doc.exists()) {
                         String name = doc.getString("name");
                         if (name != null) {
@@ -127,7 +142,8 @@ public class ProfileFragment extends Fragment {
                     showContentLoaded();
                 })
                 .addOnFailureListener(e -> {
-                    Log.e(TAG, "Failed to load profile data: " + e);
+                    Log.e(TAG, "Failed to load profile data: " + e.getMessage());
+                    if (!isAdded() || getView() == null) return;
                     Toast.makeText(getContext(), "Could not load profile data", Toast.LENGTH_SHORT).show();
                     setupAdapters();
                     setupListeners(user);
@@ -171,11 +187,11 @@ public class ProfileFragment extends Fragment {
                     .document(user.getUid())
                     .set(data, SetOptions.merge())
                     .addOnSuccessListener(unused -> {
-                        btnSaveName.setEnabled(true);
+                        if (isAdded()) btnSaveName.setEnabled(true);
                         Toast.makeText(getContext(), "Name updated successfully", Toast.LENGTH_SHORT).show();
                     })
                     .addOnFailureListener(e -> {
-                        btnSaveName.setEnabled(true);
+                        if (isAdded()) btnSaveName.setEnabled(true);
                         Toast.makeText(getContext(), "Could not update name", Toast.LENGTH_SHORT).show();
                     });
         });
@@ -223,11 +239,11 @@ public class ProfileFragment extends Fragment {
                     .document(user.getUid())
                     .set(data, SetOptions.merge())
                     .addOnSuccessListener(unused -> {
-                        btnSaveDurations.setEnabled(true);
+                        if (isAdded()) btnSaveDurations.setEnabled(true);
                         Toast.makeText(getContext(), "Durations saved successfully", Toast.LENGTH_SHORT).show();
                     })
                     .addOnFailureListener(e -> {
-                        btnSaveDurations.setEnabled(true);
+                        if (isAdded()) btnSaveDurations.setEnabled(true);
                         Toast.makeText(getContext(), "Could not save durations", Toast.LENGTH_SHORT).show();
                     });
         });
@@ -245,8 +261,10 @@ public class ProfileFragment extends Fragment {
                 .document(user.getUid())
                 .set(data, SetOptions.merge())
                 .addOnFailureListener(e -> {
-                    Log.e(TAG, "Failed to save hidden interests: " + e);
-                    Toast.makeText(getContext(), "Could not update interest visibility", Toast.LENGTH_SHORT).show();
+                    Log.e(TAG, "Failed to save hidden interests: " + e.getMessage());
+                    if (isAdded()) {
+                        Toast.makeText(getContext(), "Could not update interest visibility", Toast.LENGTH_SHORT).show();
+                    }
                 });
     }
 }

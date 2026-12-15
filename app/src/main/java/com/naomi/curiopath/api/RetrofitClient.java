@@ -1,5 +1,7 @@
 package com.naomi.curiopath.api;
 
+import com.naomi.curiopath.BuildConfig;
+
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
@@ -12,7 +14,13 @@ public class RetrofitClient {
     public static synchronized GooglePlacesApiService getApiService() {
         if (apiService == null) {
             HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-            logging.setLevel(HttpLoggingInterceptor.Level.BODY);
+            logging.redactHeader("X-Goog-Api-Key");
+
+            if (BuildConfig.DEBUG) {
+                logging.setLevel(HttpLoggingInterceptor.Level.BASIC);
+            } else {
+                logging.setLevel(HttpLoggingInterceptor.Level.NONE);
+            }
 
             OkHttpClient client = new OkHttpClient.Builder()
                     .addInterceptor(logging)

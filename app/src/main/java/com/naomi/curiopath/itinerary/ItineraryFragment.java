@@ -117,6 +117,16 @@ public class ItineraryFragment extends Fragment implements ItineraryManager.OnIt
     }
 
     @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden) {
+            ItineraryManager.getInstance().setListener(this);
+            recomputeAndRefreshUI();
+            loadSavedItineraries();
+        }
+    }
+
+    @Override
     public void onPause() {
         super.onPause();
         ItineraryManager.getInstance().setListener(null);
@@ -134,11 +144,14 @@ public class ItineraryFragment extends Fragment implements ItineraryManager.OnIt
                     .collection("users")
                     .document(user.getUid())
                     .get()
-                    .addOnSuccessListener(doc -> recomputeAndRefreshUI());
+                    .addOnSuccessListener(doc -> {
+                        if (isAdded()) recomputeAndRefreshUI();
+                    });
         }
     }
 
     private void recomputeAndRefreshUI() {
+        if (!isAdded() || getView() == null) return;
         List<Place> places = ItineraryManager.getInstance().getCurrentPlaces();
         currentPlacesAdapter.setPlaces(places);
 
@@ -236,6 +249,7 @@ public class ItineraryFragment extends Fragment implements ItineraryManager.OnIt
         ItineraryRepository.loadItineraries(new ItineraryRepository.ItineraryListCallback() {
             @Override
             public void onItinerariesLoaded(List<Itinerary> itineraries) {
+                if (!isAdded() || savedItinerariesAdapter == null || txtEmptySaved == null || rvSavedItineraries == null) return;
                 List<Itinerary> list = itineraries != null ? itineraries : new ArrayList<>();
                 savedItinerariesAdapter.setItineraries(list);
                 if (list.isEmpty()) {
@@ -250,6 +264,7 @@ public class ItineraryFragment extends Fragment implements ItineraryManager.OnIt
             @Override
             public void onError(String error) {
                 Log.e(TAG, "Failed to load saved itineraries: " + error);
+                if (!isAdded() || savedItinerariesAdapter == null || txtEmptySaved == null || rvSavedItineraries == null) return;
                 txtEmptySaved.setVisibility(View.VISIBLE);
                 rvSavedItineraries.setVisibility(View.GONE);
             }

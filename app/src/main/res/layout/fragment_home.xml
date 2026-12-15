@@ -40,11 +40,22 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="2dp"
             android:text="Interests"
             android:textSize="16sp"
             android:fontFamily="@font/manrope_bold"
             android:textColor="#281848" />
+
+        <TextView
+            android:id="@+id/txtInterestsHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginBottom="8dp"
+            android:text="Select up to 4 interests per search"
+            android:textSize="12sp"
+            android:fontFamily="@font/manrope_semibold"
+            android:textColor="#5A4E70" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvInterests"
@@ -147,19 +158,41 @@
             android:fontFamily="@font/manrope_bold"
             android:textColor="#281848" />
 
-        <TextView
-            android:id="@+id/txtEmptyState"
+        <LinearLayout
+            android:id="@+id/layoutEmptyState"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="16dp"
-            android:text="No places match. Try selecting interests, a higher budget or more time."
-            android:textSize="15sp"
-            android:fontFamily="@font/manrope_semibold"
-            android:textColor="#40364F"
+            android:orientation="vertical"
             android:gravity="center"
-            android:padding="24dp"
-            android:visibility="gone" />
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/txtEmptyState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="No places match. Try selecting interests, a higher budget or more time."
+                android:textSize="15sp"
+                android:fontFamily="@font/manrope_semibold"
+                android:textColor="#40364F"
+                android:gravity="center"
+                android:paddingHorizontal="24dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="8dp" />
+
+            <Button
+                android:id="@+id/btnRetryPlaces"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginBottom="16dp"
+                android:text="Try again"
+                android:textSize="14sp"
+                android:textColor="#D2D9FF"
+                android:fontFamily="@font/manrope_bold"
+                android:backgroundTint="#281848"
+                android:visibility="gone" />
+
+        </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvPlaces"

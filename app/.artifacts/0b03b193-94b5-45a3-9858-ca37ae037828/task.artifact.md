@@ -1,5 +1,6 @@
-- `[x]` Task 1: Add clear() method to ItineraryManager.java
-- `[x]` Task 2: Create fragment_profile.xml layout with scrollable container, window insets, and purple MVP styling
-- `[x]` Task 3: Implement ProfileFragment.java (Account, Interests visibility switches with 6-minimum rule, Activity Durations, loading states, and error handling)
-- `[x]` Task 4: Update HomeFragment.java to filter by hiddenInterests, handle initial preselection, and safely reload hiddenInterests/activityDurations in onResume
-- `[x]` Task 5: Build project and perform full verification checklist
+- `[x]` Task 1: Delete SampleData.java and update RetrofitClient.java for header redaction and debug log levels
+- `[x]` Task 2: Update PlacesRepository.java to run parallel per-category searches, interleave results, tag categories, deduplicate placeIds, and distinguish error messages
+- `[x]` Task 3: Update fragment_home.xml and HomeFragment.java to preselect max 4 interests, add fixed hint, disable Find Places button when > 4 selected or search running, handle search generation IDs, and sync hearts in onHiddenChanged
+- `[x]` Task 4: Update MainActivity.java to restore fragments by tag on rotation/recreation and switch via show()/hide()
+- `[x]` Task 5: Implement onHiddenChanged(false) in FavoritesFragment.java, ItineraryFragment.java, and ProfileFragment.java to sync state
+- `[x]` Task 6: Build project with assembleDebug and perform full verification checklist including Logcat audit

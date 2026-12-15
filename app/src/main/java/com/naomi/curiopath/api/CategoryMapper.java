@@ -11,6 +11,20 @@ import java.util.Map;
 
 public class CategoryMapper {
 
+    public static List<String> getGoogleTypesForInterest(Interest interest) {
+        List<String> types = new ArrayList<>();
+        if (interest != null && interest.getName() != null) {
+            CategoryConstants.CategoryMeta meta = CategoryConstants.getCategory(interest.getName());
+            if (meta != null && meta.getGooglePlaceTypes() != null) {
+                types.addAll(meta.getGooglePlaceTypes());
+            }
+        }
+        if (types.isEmpty()) {
+            types.add("tourist_attraction");
+        }
+        return types;
+    }
+
     public static List<String> getGoogleTypesForInterests(List<Interest> selectedInterests) {
         List<String> googleTypes = new ArrayList<>();
         if (selectedInterests == null || selectedInterests.isEmpty()) {
